@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="images/favicon.png" type="image/png" />
+  <style>
+  #mute-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    padding: 12px;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 9999;
+    transition: background 0.3s ease;
+  }
+
+  #mute-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+</style>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday!</title>
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Quicksand&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <section id="intro">
+  <div id="typewriter-text">Happy Birthday, Sun</div>
+  <p>A mini gallery made with love <3 </p>
+  </section>
+
+
+  <!-- Gallery Section -->
+  <section class="gallery">
+    <div class="frame">
+      <img src="images/image1.jpg" alt="Memory 1">
+      <p class="caption">
+        looking like you just closed a million dollar deal or started a cult. power move either way
+      </p>
+    </div>
+    
+    <div class="frame">
+      <img src="images/image2.jpg" alt="Memory 2">
+      <p class="caption">
+        why do you look like you're about to give unsolicited fashion advice.
+      </p>
+    </div>
+
+    <div class="frame">
+      <img src="images/image3.jpg" alt="Memory 3">
+      <p class="caption">
+        If poetry were a person, it’d be you.
+      </p>
+    </div>
+
+    <div class="frame">
+      <img src="images/image4.jpg" alt="Memory 4">
+      <p class="caption">&lt;3</p>
+    </div>
+
+    <div class="frame">
+      <img src="images/image5.jpg" alt="Memory 5">
+      <p class="caption">
+        two certified pizza critics. we take our job very seriously.
+      </p>
+    </div>
+  </section>
+
+  <!-- Closing Section -->
+  <section class="closing">
+    <p>
+      <font size = "4">
+      <center>
+        Thanks for being art, love, and chaos in the best proportions.  
+        I love you forever. Happy Birthday 💛
+      </center>  
+    </font>
+    </p>
+  </section>
+
+  <audio id="bg-music" autoplay loop muted>
+  <source src="assets/mikrokosmos.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<button id="mute-btn" onclick="toggleMute()">🔇</button>
+<script>
+  const music = document.getElementById('bg-music');
+  const btn = document.getElementById('mute-btn');
+
+  function toggleMute() {
+    music.muted = !music.muted;
+    btn.textContent = music.muted ? '🔇' : '🔊';
+  }
+
+  // Optional: Unmute after user interaction (needed for autoplay in some browsers)
+  window.addEventListener('click', () => {
+    if (music.paused) {
+      music.play();
+    }
+    music.muted = false;
+    btn.textContent = '🔊';
+  }, { once: true });
+</script>
+<script>
+  const text = document.getElementById('typewriter-text');
+  const message = "Happy Birthday, Sun Queen";
+
+  // Optional: Reset animation on refresh
+  window.addEventListener("load", () => {
+    text.textContent = message;
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+  // 🎉 Confetti burst on page load
+  window.addEventListener('load', () => {
+    confetti({
+      particleCount: 300,
+      spread: 200,
+      origin: { y: 0.6 },
+      colors: ['#fce38a', '#f38181', '#95e1d3', '#a29bfe', '#ffeaa7']
+    });
+
+    // Optional: burst again after a short delay
+    setTimeout(() => {
+      confetti({
+        particleCount: 200,
+        spread: 140,
+        origin: { y: 0.5 }
+      });
+    }, 1500);
+  });
+</script>
+
+<!-- Message Card Trigger Button -->
+<button id="openMessage">💌 <br><font size="1">open</font></button>
+
+<!-- Popup Modal -->
+<div id="messageModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2> happy 19 u tiny goblin tomato 🍅💛</h2>
+    
+      <br>last teenage year omg and ur already out here being this insane fashion major with outfits that make everything look like a photoshoot 
+      <br>been my best best friend thru all the dumb stuff and late night rants and random nonsense, i literally dont remember life before u</pr>
+       <br>ty for sticking around even when im annoying n for making me laugh when i dont wanna and just being u
+       <br>love u idiot
+    
+  </div>
+</div>
+
+<script src="modal.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+
+</body>
+</html>
